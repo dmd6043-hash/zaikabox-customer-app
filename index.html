@@ -55,3 +55,4 @@ function checkout(){if(!Object.keys(cart).length)return;alert('Demo checkout com
 function show(tab){['home','cart','orders','profile'].forEach(x=>document.getElementById(x+'View').classList.toggle('hidden',x!==tab&&!(x==='home'&&tab==='home')));document.getElementById('homeView').classList.toggle('hidden',tab!=='home');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.getElementById('cartFab').style.display=tab==='cart'?'none':(Object.keys(cart).length?'block':'none');if(tab==='cart')updateCart();window.scrollTo({top:0,behavior:'smooth'})}
 render();
 </script></body></html>
+<!-- Pages deployment retry after GitHub Pages source was set to GitHub Actions. -->
