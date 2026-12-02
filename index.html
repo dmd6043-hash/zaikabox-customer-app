@@ -40,7 +40,7 @@ let cart={},category='All';
 const money=n=>'₹'+n;
 function render(){
  const q=(document.getElementById('search')?.value||'').toLowerCase();
- document.getElementById('categories').innerHTML=['All','Momos','Burgers','Pizza','Chinese','Sides','Drinks'].map(c=>'<button class="chip '+(category===c?'active':'')+'" onclick="category=\''+c+'\';render()">'+c+'</button>').join('');
+ document.getElementById('categories').innerHTML=categoryCards.map(c=>'<article class="category-card" role="button" tabindex="0" data-category="'+c.name+'" onclick="selectCategory(this.dataset.category)"><div class="category-art"></div><img class="category-photo" src="'+c.image+'" alt="'+c.name+' food" loading="lazy"><div class="category-icon">'+c.icon+'</div><div class="category-name">'+c.name+'</div><div class="category-explore">Explore Now →</div></article>').join('');
  document.getElementById('restaurantList').innerHTML=restaurants.filter(r=>(r.name+' '+r.tag).toLowerCase().includes(q)).map(r=>'<article class="card wide restaurant"><div class="foodpic">'+r.emoji+'</div><div class="cardbody"><h3>'+r.name+'</h3><div class="muted">★ '+r.rating+' · '+r.time+'</div><span class="pill">'+r.tag+' · DEMO OPEN</span></div></article>').join('');
  const list=items.filter(i=>(category==='All'||i.cat===category)&&(i.name+' '+i.desc+' '+i.cat).toLowerCase().includes(q));
  document.getElementById('products').innerHTML=list.map(i=>'<article class="card"><div class="foodpic">'+i.emoji+'</div><div class="cardbody"><h3>'+i.name+'</h3><div class="muted">'+i.desc+'</div><div class="price">'+money(i.price)+' <button class="add" onclick="add('+i.id+')">'+(cart[i.id]?'+'+cart[i.id]+' · ADD':'ADD +')+'</button></div></div></article>').join('');
