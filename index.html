@@ -56,7 +56,39 @@ function clearCart(){cart={};render()}
 function checkout(){if(!Object.keys(cart).length)return;alert('Demo checkout complete! No real order or payment was created. Fresh sign-in, order storage and payment integration will be added after backend setup.');cart={};render();show('orders')}
 function show(tab){['home','cart','orders','profile'].forEach(x=>document.getElementById(x+'View').classList.toggle('hidden',x!==tab&&!(x==='home'&&tab==='home')));document.getElementById('homeView').classList.toggle('hidden',tab!=='home');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.getElementById('cartFab').style.display=tab==='cart'?'none':(Object.keys(cart).length?'block':'none');if(tab==='cart')updateCart();window.scrollTo({top:0,behavior:'smooth'})}
 render();
-</script></body></html>
+</script>
+<script type="module">
+  import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBL5UeCjHN2qChIVv_tpoAuT9Y_tB3-TuE",
+    authDomain: "zaikabox-production.firebaseapp.com",
+    projectId: "zaikabox-production",
+    storageBucket: "zaikabox-production.firebasestorage.app",
+    messagingSenderId: "1086724936867",
+    appId: "1:1086724936867:web:01156eafa80dc743bb5b16",
+    measurementId: "G-33W4HC6FBQ"
+  };
+
+  try {
+    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+    window.zaikaFirebase = {
+      app,
+      auth: getAuth(app),
+      db: getFirestore(app),
+      projectId: firebaseConfig.projectId
+    };
+    window.zaikaFirebaseReady = true;
+    console.info("ZaikaBox Firebase SDK initialized:", firebaseConfig.projectId);
+    window.dispatchEvent(new Event("zaikabox-firebase-ready"));
+  } catch (error) {
+    window.zaikaFirebaseReady = false;
+    console.error("ZaikaBox Firebase initialization failed:", error);
+  }
+</script>
+</body></html>
 <!-- Pages deployment retry after GitHub Pages source was set to GitHub Actions. -->
 
 <!-- Refresh Pages deployment for visual category cards. -->
